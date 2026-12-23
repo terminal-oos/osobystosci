@@ -50,15 +50,15 @@ nav button.on{background:#facc15;color:#111}
       <div class="big">Przyłóż przepustkę</div>
       <button id="start" class="blue wide">Włącz NFC</button>
       <button id="batchStart" class="proc" style="background:#facc15;font-size:22px">TRYB SERYJNY</button>
-      <p class="muted">Bez karty? Wpisz ID ręcznie:</p>
-      <input id="manual" autocomplete="off" placeholder="ID pracownika">
+      <p class="muted">Bez karty? Wpisz GD ręcznie:</p>
+      <input id="manual" autocomplete="off" placeholder="Pełny numer GD pracownika">
       <button id="manualOk" class="wide">Dalej</button>
       <button id="undo" class="wide hidden">Cofnij ostatni zapis</button>
     </div>
     <div id="bind" class="hidden">
-      <h2>Nowa karta</h2>
+      <h2>Did Panas</h2>
       <p class="muted" id="bindUid"></p>
-      <input id="bindId" autocomplete="off" placeholder="ID lub imię i nazwisko">
+      <input id="bindId" autocomplete="off" placeholder="GD">
       <button id="bindOk" class="blue wide">Zapisz kartę</button>
       <button class="wide cancel">Anuluj</button>
     </div>
@@ -86,7 +86,7 @@ nav button.on{background:#facc15;color:#111}
     </div>
   </section>
 
-  <section id="tab-now" class="hidden"><h2>Kto gdzie jest</h2><div id="nowList"></div></section>
+  <section id="tab-now" class="hidden"><h2>Ty de? A ja na mori...</h2><div id="nowList"></div></section>
 
   <section id="tab-log" class="hidden">
     <h2>Historia</h2>
@@ -299,7 +299,7 @@ nav button.on{background:#facc15;color:#111}
     const people = active.filter(x => x.process === opened);
     const title = el("h2", opened + ": " + people.length); title.style.color = colorOf(opened);
     box.append(back, title);
-    if (!people.length) box.append(el("p", "Nikogo tu nie ma.", "muted"));
+    if (!people.length) box.append(el("p", "Brak człowieka, brak problemu.", "muted"));
     people.forEach(x => {
       const card = el("div", undefined, "card row");
       const info = el("div"); info.append(el("div", x.id), el("div", "od " + hm(x.ts), "muted"));
